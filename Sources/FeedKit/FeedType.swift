@@ -147,7 +147,7 @@ public extension FeedType {
   /// - Parameter string: A string representation of the feed to be inspected.
   /// - Returns: A `FeedType` if the string matches a known XML feed format, otherwise `nil`.
   private static func detectXMLFeedType(in string: String) -> FeedType? {
-    if string.contains("<rss") {
+    if string.contains("<rss") || string.contains("<rdf:RDF") {
       return .rss
     } else if string.contains("<feed") {
       return .atom

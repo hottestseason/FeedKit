@@ -69,12 +69,20 @@ extension RSSFeed: Hashable {}
 extension RSSFeed: Codable {
   private enum CodingKeys: CodingKey {
     case channel
+    case item
   }
 
   public init(from decoder: any Decoder) throws {
     let container: KeyedDecodingContainer<RSSFeed.CodingKeys> = try decoder.container(keyedBy: RSSFeed.CodingKeys.self)
 
-    channel = try container.decodeIfPresent(RSSFeedChannel.self, forKey: RSSFeed.CodingKeys.channel)
+    if let items = try container.decodeIfPresent([RSSFeedItem].self, forKey: .item) {
+      // RSS 1.0 (RDF)
+      var channel = try container.decodeIfPresent(RSSFeedChannel.self, forKey: .channel) ?? RSSFeedChannel()
+      channel.items = items
+      self.channel = channel
+    } else {
+      channel = try container.decodeIfPresent(RSSFeedChannel.self, forKey: .channel)
+    }
   }
 
   public func encode(to encoder: any Encoder) throws {

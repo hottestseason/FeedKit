@@ -30,10 +30,10 @@ struct RDFTests: FeedKitTestable {
   func rss() throws {
     // Given
     let data = data(resource: "RDF", withExtension: "xml")
-    let expected: RSSFeed = mock
+    let expected = Feed.rss(mock)
 
     // When
-    let actual = try RSSFeed(data: data)
+    let actual = try Feed(data: data)
 
     // Then
     #expect(expected == actual)

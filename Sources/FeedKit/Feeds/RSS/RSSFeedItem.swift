@@ -255,6 +255,15 @@ extension RSSFeedItem: Codable {
     case content
     case iTunes = "itunes"
     case media
+    case attributes = "@attributes"
+  }
+
+  private struct Attributes: Codable {
+    let rdfAbout: String?
+
+    enum CodingKeys: String, CodingKey {
+      case rdfAbout = "rdf:about"
+    }
   }
 
   public init(from decoder: any Decoder) throws {
@@ -274,6 +283,15 @@ extension RSSFeedItem: Codable {
     content = try container.decodeIfPresent(Content.self, forKey: CodingKeys.content)
     iTunes = try container.decodeIfPresent(ITunes.self, forKey: CodingKeys.iTunes)
     media = try container.decodeIfPresent(Media.self, forKey: CodingKeys.media)
+
+    if guid == nil {
+      if let attributes = try? container.decodeIfPresent(Attributes.self, forKey: .attributes) {
+        // RSS 1.0 (RDF)
+        if let about = attributes.rdfAbout {
+          guid = RSSFeedGUID(text: about)
+        }
+      }
+    }
   }
 
   public func encode(to encoder: any Encoder) throws {

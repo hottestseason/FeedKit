@@ -34,7 +34,7 @@ extension RDFTests {
           .init(
             title: "First of all",
             link: "http://example.org/archives/2002/09/04.html#first_of_all",
-            description: " I didn't want to copy across the original description ",
+            description: "I didn't want to copy across the original description",
             guid: .init(
               text: "http://www.example.org/1",
             ),
